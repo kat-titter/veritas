@@ -8,3 +8,7 @@ It stands in two places with one water: vanitas, the sink, proposed, and veritas
 - the black paper: https://kat-titter.github.io/veritas/blackpaper.html
 
 By Kat Titterton (macrofluidic). These are built pages; the sources live in https://github.com/kat-titter/vanitas-veritas.
+
+## History
+
+Commit messages were reworded on 2026-12-06 to describe the changes only; the files at every commit are unchanged.
