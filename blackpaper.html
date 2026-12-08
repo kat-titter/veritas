@@ -20,7 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root { --bg:#0B0A09; --ink:#F0ECE4; --text:#ECE7DD; --mute:#B4AEA4; --quiet:#8A8378; --gold:#E2A461; --deep:#D2914F;
-    --rule:rgba(236,231,221,.16); --panel:#12110F; --tint:rgba(226,164,97,.2);
+    --rule:rgba(236,231,221,.16); --axis:rgba(236,231,221,.38); --panel:#12110F; --block:#3A3733; --tint:rgba(226,164,97,.2);
     --head:'Bricolage Grotesque',sans-serif; --body:'Space Grotesk',sans-serif;
     --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace; }
   * { box-sizing:border-box; }
@@ -34,6 +34,7 @@
   code { font:400 .9em/1.5 var(--mono); color:var(--text); }
   sup { font-size:10px; line-height:0; }
   sup.ref a { color:var(--quiet); text-decoration:none; padding:0 1px; }
+  .cm { font-size:10px; vertical-align:super; line-height:0; color:var(--quiet); }
   sup.ref a:hover, sup.ref a:focus-visible { color:var(--gold); }
   mark { background:var(--tint); color:var(--ink); border-radius:5px; padding:1px 5px; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
   a.src { font:400 11px/1.4 var(--mono); color:var(--quiet); text-decoration:none; white-space:nowrap; }
@@ -78,7 +79,7 @@
   svg text { font-family:var(--body); font-size:12.5px; fill:var(--mute); }
   svg .ax { fill:var(--quiet); }
   svg .tk text { font-family:var(--mono); font-size:12px; fill:var(--quiet); }
-  svg .tk line, svg .axl { stroke:rgba(236,231,221,.38); stroke-width:1; }
+  svg .tk line, svg .axl { stroke:var(--axis); stroke-width:1; }
   svg .pt circle, svg .pt rect, svg .ev circle { fill:var(--text); }
   svg .v { font-family:var(--mono); font-size:13px; fill:var(--ink); }
   svg .d { fill:var(--mute); }
@@ -89,9 +90,9 @@
   svg .lh { font-size:12px; fill:var(--text); font-weight:500; }
   svg .bg { fill:var(--gold); }
   svg .bo { fill:none; stroke:var(--text); stroke-width:1.4; }
-  svg .bd { fill:#3A3733; }
-  svg .bw { fill:none; stroke:rgba(236,231,221,.38); stroke-width:1; stroke-dasharray:3 4; }
-  svg .bu { fill:#8A8378; }
+  svg .bd { fill:var(--block); }
+  svg .bw { fill:none; stroke:var(--axis); stroke-width:1; stroke-dasharray:3 4; }
+  svg .bu { fill:var(--quiet); }
   svg .bt { stroke:var(--text); stroke-width:1; }
   svg .in { font-size:12px; fill:var(--text); }
   svg .in.w { fill:var(--mute); }
@@ -100,8 +101,8 @@
   .key { display:flex; flex-wrap:wrap; gap:5px 21px; margin-top:13px; font-size:12.5px; color:var(--mute); }
   .key span { display:inline-flex; align-items:center; gap:8px; }
   .sw { display:inline-block; width:16px; height:10px; border-radius:3px; }
-  .sw.g { background:var(--gold); } .sw.o { border:1.4px solid var(--text); } .sw.d { background:#3A3733; }
-  .sw.u { background:#8A8378; height:3px; border-radius:0; } .sw.t { background:var(--text); height:1px; border-radius:0; }
+  .sw.g { background:var(--gold); } .sw.o { border:1.4px solid var(--text); } .sw.d { background:var(--block); }
+  .sw.u { background:var(--quiet); height:3px; border-radius:0; } .sw.t { background:var(--text); height:1px; border-radius:0; }
 
   table { width:100%; border-collapse:collapse; margin-top:21px; font-size:13.5px; line-height:1.5; }
   th { text-align:left; font:520 10px/1.4 var(--body); letter-spacing:.18em; text-transform:uppercase; color:var(--quiet); padding:0 13px 8px 0; }
@@ -134,11 +135,14 @@
   .dec dl { margin:0; display:grid; grid-template-columns:44px minmax(0,1fr); gap:6px 13px; font-size:13.5px; }
   .dec dt { font:520 10px/2.1 var(--body); letter-spacing:.18em; text-transform:uppercase; color:var(--quiet); }
   .dec dd { margin:0; }
+  .dec .hue { margin:21px 0 0 57px; max-width:380px; }
   .m { display:inline-block; width:12px; height:12px; border-radius:50%; justify-self:center; margin-top:4px; }
   .m.p { background:var(--gold); }
   .m.n { border:1.6px solid var(--gold); }
   .m.q { border:1.6px dashed var(--mute); }
   .key .m { margin:0; }
+  .m b { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }   /* the verdict in words: read aloud on wide screens, shown on a phone */
+  .m.p b { color:var(--bg); }
 
   ol.seq { margin:0; padding:0; list-style:none; counter-reset:s; font-size:13.5px; line-height:1.5; }
   ol.seq li { counter-increment:s; position:relative; padding:7px 0 7px 34px; border-top:1px solid var(--rule); }
@@ -182,13 +186,14 @@
     .dec summary { grid-template-columns:26px minmax(0,1fr); }
     .dec summary > span { grid-column:2; }
     .dec summary .m { justify-self:start; width:auto; height:auto; border:0; background:none; border-radius:0; margin:0; font-size:12.5px; color:var(--mute); }
-    .dec summary .m:not(.p):not(.n):not(.q) { display:none; }
+    .dec summary .m:empty { display:none; }
+    .dec summary .m b { position:static; width:auto; height:auto; overflow:visible; clip-path:none; font-weight:400; color:var(--mute); }
     .dec summary .m::before { content:""; display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:8px; }
     .dec summary .m.p::before { background:var(--gold); }
     .dec summary .m.n::before { border:1.6px solid var(--gold); }
     .dec summary .m.q::before { border:1.6px dashed var(--mute); }
-    .dec summary .m::after { content:attr(data-c); }
     .dec .in { padding-left:0; }
+    .dec .hue { margin-left:0; }
   }
   @media print {
     @page { margin:14mm; background:#0B0A09; @bottom-left { content:"vanitas_veritas, black paper"; color:#8A8378; font:9px sans-serif; } @bottom-right { content:counter(page) " / " counter(pages); color:#8A8378; font:9px sans-serif; } }
@@ -205,22 +210,28 @@
     section { margin-top:34px; } .sub2 { margin-top:28px; }
     .fig2 { grid-template-columns:340px minmax(0,1fr); gap:24px; }
     #hosts { break-before:page; } #sources { break-before:page; }
-    a.src { color:#8A8378; }
+    a.src { color:var(--quiet); }
     pre.msg { font-size:10.5px; white-space:pre-wrap; }
   }
 </style>
-<script>addEventListener('beforeprint', function () { document.querySelectorAll('details').forEach(function (d) { d.open = true; }); });</script>
+<script>
+// Print shows every fold. Chrome does it in CSS (details::details-content, in the print rules); this is the fallback for
+// browsers without that selector: open the shut folds before printing, and shut the same ones again after.
+var shut = [];
+addEventListener('beforeprint', function () { shut = [].slice.call(document.querySelectorAll('details:not([open])')); shut.forEach(function (d) { d.open = true; }); });
+addEventListener('afterprint', function () { shut.forEach(function (d) { d.open = false; }); shut = []; });
+</script>
 </head>
 <body>
 <div class="wrap">
 
-<header class="head" id="top">
+<header id="top">
   <span class="k">macrofluidic &nbsp; black paper</span>
   <h1>vanitas<i>_</i>veritas</h1>
   <span class="k">made for tiat&rsquo;s Epistemologies of Slop, San Francisco, summer 2026</span>
 </header>
 
-<p class="lead">Why the sink is this way, and how its water works underneath. <span>Every number comes from the code or a cited source.</span></p>
+<p class="lead">Why the sink is this way, and how its water works underneath. <span>Each number links to its line of code or its source; four timings come from one unpublished run and say so.</span></p>
 
 <div class="nums">
   <div class="num"><b>1,303,344</b><span>prompts, each dreamed once before any repeats <a class="src" href="https://github.com/kat-titter/vanitas-veritas/blob/ef37e310b2a772fa818df2aebc74b93ecdcce5ea/code/sink.py#L76-L99">sink.py:76&ndash;99</a></span></div>
@@ -267,7 +278,7 @@
     <h3>AI drinks real water, and two careful counts of one prompt differ 170-fold</h3>
     <div class="fig2">
       <figure>
-        <svg viewBox="0 0 380 430" role="img" aria-label="Water volumes on a log scale, from 0.26 millilitres for one prompt to billions of cubic metres projected for 2027; the sink's tray holds about 5 litres.">
+        <svg viewBox="0 0 380 430" role="img" aria-label="Water volumes on a log scale, from 0.26 millilitres for one prompt to billions of cubic metres projected for 2027; the sink's tray holds 6.2 litres.">
           <text class="ax" transform="translate(13 220) rotate(-90)" text-anchor="middle">water volume, log scale</text>
           <line class="axl" x1="70" y1="40" x2="70" y2="400"/>
           <g class="tk">
@@ -285,7 +296,7 @@
             <circle cx="70" cy="391.2" r="4"/><text class="v" x="86" y="388">0.26 mL</text><text class="d" x="86" y="404">a median text prompt, serving only</text>
           </g>
           <g class="me">
-            <circle cx="70" cy="300.5" r="5"/><text class="v" x="86" y="290">about 5 L</text><text class="d" x="86" y="306">vanitas: a sealed tray, pumped round</text>
+            <!-- the tray: y = 315.3 - 21.2*log10(litres), 6.2 L --><circle cx="70" cy="298.5" r="5"/><text class="v" x="86" y="288">6.2 L</text><text class="d" x="86" y="304">vanitas: a sealed tray, pumped round</text>
           </g>
         </svg>
         <figcaption><b>Figure 1. Published water figures for AI, and the sink&rsquo;s own.</b> Projection and GPT-3 training from Li and colleagues<sup class="ref"><a href="#r2">2</a></sup>; the life-cycle reply from Mistral<sup class="ref"><a href="#r3">3</a></sup>; the median prompt from Google<sup class="ref"><a href="#r4">4</a></sup>. The tray&rsquo;s volume is the design&rsquo;s, in the private build guide. Withdrawn, evaporated and held are different quantities, set on one axis only for scale.</figcaption>
@@ -293,7 +304,7 @@
       <div>
         <p>Training GPT-3 in Microsoft&rsquo;s US data centres &ldquo;can directly evaporate 700,000 liters of clean freshwater&rdquo;, and global AI demand may withdraw 4.2 to 6.6 billion m³ in 2027<sup class="ref"><a href="#r2">2</a></sup>.</p>
         <p>Per prompt, the answer depends on who counts and what. Google reports 0.26 mL for a median Gemini text prompt, counting serving alone<sup class="ref"><a href="#r4">4</a></sup>. Mistral reports 45 mL for a 400-token reply, counting the model&rsquo;s whole life cycle<sup class="ref"><a href="#r3">3</a></sup>. Same act, a 173-fold spread.</p>
-        <p>vanitas makes no claim about which is right. It shows a system small enough to audit by eye: about 5 L, in a tray, going round.</p>
+        <p>vanitas makes no claim about which is right. It shows a system small enough to audit by eye: 6.2 L, in a tray, going round.</p>
         <p class="note">Not measured: the sink&rsquo;s electricity, and so the water behind its power. See <a href="#open">open questions</a>.</p>
       </div>
     </div>
@@ -347,50 +358,76 @@
   <div class="dec" id="decisions">
     <div class="dh" aria-hidden="true"><span></span><span>question</span><span>chosen</span><span>over</span><span class="c">metaphor is mechanism</span><span class="c">one small computer</span><span class="c">taste stays hers</span><span class="c">nothing is kept</span></div>
 
-    <details id="c-sink"><summary><i>1</i><span>What object carries slop?</span><span><mark>a sink</mark></span><span class="over">a screen, a fountain, a trough</span><span class="m p" data-c="metaphor is mechanism"></span><span class="m" data-c=""></span><span class="m" data-c=""></span><span class="m" data-c=""></span></summary>
+    <details id="c-sink"><summary><i>1</i><span>What object carries slop?</span><span><mark>a sink</mark></span><span class="over">a screen, a fountain, a trough</span><span class="m p"><b>serves: metaphor is mechanism</b></span><span class="m"></span><span class="m"></span><span class="m"></span></summary>
       <div class="in"><dl><dt>why</dt><dd>Slop is everything but the kitchen sink; a sink is also where hands are washed of a thing. Recorded in the doc&rsquo;s fine print<sup class="ref"><a href="#r1">1</a></sup>, with the slop station<sup class="ref"><a href="#r9">9</a></sup> and the sink at Twitter<sup class="ref"><a href="#r10">10</a></sup>.</dd><dt>cost</dt><dd>Read against Gober, whose sinks already said &ldquo;cannot be cleansed&rdquo;<sup class="ref"><a href="#r15">15</a></sup>. The rejected objects are this paper&rsquo;s guesses: no alternative is on record.</dd></dl></div></details>
 
-    <details id="c-water"><summary><i>2</i><span>What is the surface?</span><span><mark>real water over a screen</mark></span><span class="over">a projection; a bare screen</span><span class="m p" data-c="metaphor is mechanism"></span><span class="m n" data-c="one small computer"></span><span class="m" data-c=""></span><span class="m" data-c=""></span></summary>
+    <details id="c-water"><summary><i>2</i><span>What is the surface?</span><span><mark>real water over a screen</mark></span><span class="over">a projection; a bare screen</span><span class="m p"><b>serves: metaphor is mechanism</b></span><span class="m n"><b>costs: one small computer</b></span><span class="m"></span><span class="m"></span></summary>
       <div class="in"><dl><dt>why</dt><dd>Kat, 26 October 2026: real water, never a projector, which reads as cheap and over-played. Built into the design that day (commit 2e7fe71). The picture then moves with every real ripple.</dd><dt>cost</dt><dd>A sealed tray, a 5 V pump, a GFCI strip and a weekly top-up, all in the private build guide. Water above a screen is the one part that can fail wet.</dd></dl></div></details>
 
-    <details id="c-live"><summary><i>3</i><span>Where do the pictures come from?</span><span><mark>live diffusion</mark></span><span class="over">the rendered loop of June</span><span class="m p" data-c="metaphor is mechanism"></span><span class="m n" data-c="one small computer"></span><span class="m" data-c=""></span><span class="m p" data-c="nothing is kept"></span></summary>
+    <details id="c-live"><summary><i>3</i><span>Where do the pictures come from?</span><span><mark>live diffusion</mark></span><span class="over">the rendered loop of June</span><span class="m p"><b>serves: metaphor is mechanism</b></span><span class="m n"><b>costs: one small computer</b></span><span class="m"></span><span class="m p"><b>serves: nothing is kept</b></span></summary>
       <div class="in"><dl><dt>why</dt><dd>A handle can only stop something that is running. With a file, &ldquo;no water, no dream&rdquo; would be a pause button. The loop became the spring on 25 October (commit 1d81d07). <span class="note">The reason is this paper&rsquo;s reading of that change; see <a href="#q-live">question 1</a>.</span></dd><dt>cost</dt><dd>A GPU works for the whole show, and the web basin is dry whenever the spring is off <a class="src" href="https://github.com/kat-titter/vanitas-veritas/blob/ef37e310b2a772fa818df2aebc74b93ecdcce5ea/verse/sync.html#L50">sync.html:50</a>.</dd></dl></div></details>
 
-    <details id="c-model"><summary><i>4</i><span>Which model dreams?</span><span><mark>Stable Diffusion 1.5 + LCM-LoRA</mark></span><span class="over">larger models; a cloud API</span><span class="m" data-c=""></span><span class="m p" data-c="one small computer"></span><span class="m" data-c=""></span><span class="m" data-c=""></span></summary>
-      <div class="in"><dl><dt>why</dt><dd>It fits: 2.3 GB of GPU memory on a 16 GB laptop, a dream in about 4 s<sup class="ref"><a href="#r22">22</a><span class="cm">, </span><a href="#r23">23</a></sup> <a class="src" href="https://github.com/kat-titter/vanitas-veritas/blob/ef37e310b2a772fa818df2aebc74b93ecdcce5ea/code/sink.py#L331-L334">sink.py:331&ndash;334</a>. No account, no cloud, so the handle really is the only tap.</dd><dt>cost</dt><dd>Frames are born at 640 &times; 480 and need a 4&times; upscale<sup class="ref"><a href="#r24">24</a></sup>. Only 3 or 4 denoising steps run, so subjects half-surface; the code calls that wanted: &ldquo;barely clear (uncanny)&rdquo; <a class="src" href="https://github.com/kat-titter/vanitas-veritas/blob/ef37e310b2a772fa818df2aebc74b93ecdcce5ea/code/sink.py#L44">sink.py:44</a>. Whether larger models were tried is not recorded: <a href="#q-model">question 2</a>.</dd></dl></div></details>
+    <details id="c-model"><summary><i>4</i><span>Which model dreams?</span><span><mark>Stable Diffusion 1.5 + LCM-LoRA</mark></span><span class="over">larger models; a cloud API</span><span class="m"></span><span class="m p"><b>serves: one small computer</b></span><span class="m"></span><span class="m"></span></summary>
+      <div class="in"><dl><dt>why</dt><dd>It fits: 2.3 GB of GPU memory on a 16 GB Mac, the memory of the Mac mini under the bowl, a dream in about 4 s<sup class="ref"><a href="#r22">22</a><span class="cm">, </span><a href="#r23">23</a></sup> <a class="src" href="https://github.com/kat-titter/vanitas-veritas/blob/ef37e310b2a772fa818df2aebc74b93ecdcce5ea/code/sink.py#L331-L334">sink.py:331&ndash;334</a>. No account, no cloud, so the handle really is the only tap.</dd><dt>cost</dt><dd>Frames are born at 640 &times; 480 and need a 4&times; upscale<sup class="ref"><a href="#r24">24</a></sup>. Only 3 or 4 denoising steps run, so subjects half-surface; the code calls that wanted: &ldquo;barely clear (uncanny)&rdquo; <a class="src" href="https://github.com/kat-titter/vanitas-veritas/blob/ef37e310b2a772fa818df2aebc74b93ecdcce5ea/code/sink.py#L44">sink.py:44</a>. Whether larger models were tried is not recorded: <a href="#q-model">question 2</a>.</dd></dl></div></details>
 
-    <details id="c-taste"><summary><i>5</i><span>What keeps it hers?</span><span><mark>every dream pulled toward 8 moodboard pictures</mark></span><span class="over">the model&rsquo;s own average; prompts alone</span><span class="m" data-c=""></span><span class="m" data-c=""></span><span class="m p" data-c="taste stays hers"></span><span class="m" data-c=""></span></summary>
+    <details id="c-taste"><summary><i>5</i><span>What keeps it hers?</span><span><mark>every dream pulled toward 8 moodboard pictures</mark></span><span class="over">the model&rsquo;s own average; prompts alone</span><span class="m"></span><span class="m"></span><span class="m p"><b>serves: taste stays hers</b></span><span class="m"></span></summary>
       <div class="in"><dl><dt>why</dt><dd>Each dream starts from a blend of the last dream and one of her pictures, 35 to 60% of the way toward hers <a class="src" href="https://github.com/kat-titter/vanitas-veritas/blob/ef37e310b2a772fa818df2aebc74b93ecdcce5ea/code/sink.py#L454-L456">sink.py:454&ndash;456</a>. A guard measures light and warmth against her pictures&rsquo; range and pulls harder after three dreams outside it <a class="src" href="https://github.com/kat-titter/vanitas-veritas/blob/ef37e310b2a772fa818df2aebc74b93ecdcce5ea/code/sink.py#L418-L425">sink.py:418&ndash;425</a>.</dd><dt>cost</dt><dd>A narrower world: nothing the eight would not allow. A picture she saves by hand joins the taste and widens it <a class="src" href="https://github.com/kat-titter/vanitas-veritas/blob/ef37e310b2a772fa818df2aebc74b93ecdcce5ea/code/sink.py#L123-L157">sink.py:123&ndash;157</a>.</dd></dl></div></details>
 
-    <details id="c-fluid"><summary><i>6</i><span>Who computes the water?</span><span><mark>each visitor&rsquo;s own GPU</mark></span><span class="over">video streamed from the spring</span><span class="m" data-c=""></span><span class="m p" data-c="one small computer"></span><span class="m" data-c=""></span><span class="m" data-c=""></span></summary>
+    <details id="c-fluid"><summary><i>6</i><span>Who computes the water?</span><span><mark>each visitor&rsquo;s own GPU</mark></span><span class="over">video streamed from the spring</span><span class="m"></span><span class="m p"><b>serves: one small computer</b></span><span class="m"></span><span class="m"></span></summary>
       <div class="in"><dl><dt>why</dt><dd>The spring&rsquo;s tunnel has no edge cache, &ldquo;so every viewer drinks from this Mac&rsquo;s upload&rdquo; <a class="src" href="https://github.com/kat-titter/vanitas-veritas/blob/ef37e310b2a772fa818df2aebc74b93ecdcce5ea/code/sink.py#L243-L245">sink.py:243&ndash;245</a>. One JPEG every 2.5 s is all it sends; the motion is solved where it is seen<sup class="ref"><a href="#r25">25</a></sup>. <span class="note">The link between the two is this paper&rsquo;s reading.</span></dd><dt>cost</dt><dd>A browser without WebGL2 float buffers gets a dry basin <a class="src" href="https://github.com/kat-titter/vanitas-veritas/blob/ef37e310b2a772fa818df2aebc74b93ecdcce5ea/verse/sync.html#L79">sync.html:79</a>. No two screens show the same ripples.</dd></dl></div></details>
 
-    <details id="c-nostr"><summary><i>7</i><span>How do hands cross between basins?</span><span><mark>public Nostr relays</mark></span><span class="over">a server of her own</span><span class="m" data-c=""></span><span class="m p" data-c="one small computer"></span><span class="m" data-c=""></span><span class="m p" data-c="nothing is kept"></span></summary>
+    <details id="c-nostr"><summary><i>7</i><span>How do hands cross between basins?</span><span><mark>public Nostr relays</mark></span><span class="over">a server of her own</span><span class="m"></span><span class="m p"><b>serves: one small computer</b></span><span class="m"></span><span class="m p"><b>serves: nothing is kept</b></span></summary>
       <div class="in"><dl><dt>why</dt><dd>&ldquo;No accounts, nothing stored; relays pass it on and keep nothing&rdquo; <a class="src" href="https://github.com/kat-titter/vanitas-veritas/blob/ef37e310b2a772fa818df2aebc74b93ecdcce5ea/verse/sync.html#L420-L423">sync.html:420&ndash;423</a>. Kind 20777 sits in the protocol&rsquo;s ephemeral range, events &ldquo;not expected to be stored by relays&rdquo;<sup class="ref"><a href="#r26">26</a></sup>.</dd><dt>cost</dt><dd>Three relays run by strangers see a network address per connection, and may vanish. &ldquo;Not expected to be stored&rdquo; is a convention, not a guarantee.</dd></dl></div></details>
 
-    <details id="c-camera"><summary><i>8</i><span>How does a face enter?</span><span><mark>the camera looks at whoever stands there; nothing is written</mark></span><span class="over">no camera (25 Oct); hold an eye for 2 s to consent (25 Oct, late)</span><span class="m p" data-c="metaphor is mechanism"></span><span class="m" data-c=""></span><span class="m" data-c=""></span><span class="m p" data-c="nothing is kept"></span></summary>
+    <details id="c-camera"><summary><i>8</i><span>How does a face enter?</span><span><mark>the camera looks at whoever stands there; nothing is written</mark></span><span class="over">no camera (25 Oct); hold an eye for 2 s to consent (25 Oct, late)</span><span class="m p"><b>serves: metaphor is mechanism</b></span><span class="m"></span><span class="m"></span><span class="m p"><b>serves: nothing is kept</b></span></summary>
       <div class="in"><dl><dt>why</dt><dd>&ldquo;The sink sees whoever stands there: no opt-in, faces in within seconds&rdquo; (commit cff37a5, 26 October). The earlier hold-to-consent design followed what regulators ask of cameras in rooms<sup class="ref"><a href="#r27">27</a></sup>; why it was dropped is not recorded: <a href="#q-camera">question 3</a>.</dd><dt>cost</dt><dd>The strongest claim the piece makes about itself, &ldquo;nothing is kept&rdquo;, now rests on a sign and on the code. The code is checkable: <a href="#face">how a face is handled</a>. A data-protection assessment is still owed before a room opens.</dd></dl></div></details>
 
-    <details id="c-handle"><summary><i>9</i><span>What does the handle do?</span><span><mark>stops generation and drains every basin</mark></span><span class="over">an ordinary tap; a hidden switch</span><span class="m p" data-c="metaphor is mechanism"></span><span class="m" data-c=""></span><span class="m" data-c=""></span><span class="m" data-c=""></span></summary>
+    <details id="c-handle"><summary><i>9</i><span>What does the handle do?</span><span><mark>stops generation and drains every basin</mark></span><span class="over">an ordinary tap; a hidden switch</span><span class="m p"><b>serves: metaphor is mechanism</b></span><span class="m"></span><span class="m"></span><span class="m"></span></summary>
       <div class="in"><dl><dt>why</dt><dd>The off switch nobody has for the data centre, put where a hand already goes. Held, it reaches the spring and every web basin <a class="src" href="https://github.com/kat-titter/vanitas-veritas/blob/ef37e310b2a772fa818df2aebc74b93ecdcce5ea/verse/sync.html#L532-L540">sync.html:532&ndash;540</a>.</dd><dt>cost</dt><dd>It stops generation, not the GPU: the model stays loaded (commit &ldquo;the handle stops generation, not the GPU&rdquo;). Power ends only at the strip. One visitor can dry the room for everyone, which is the point.</dd></dl></div></details>
 
-    <details id="c-gold"><summary><i>10</i><span>Where does colour go?</span><span><mark>gold alone, for what is chosen</mark></span><span class="over">full colour; none</span><span class="m" data-c=""></span><span class="m" data-c=""></span><span class="m p" data-c="taste stays hers"></span><span class="m" data-c=""></span></summary>
-      <div class="in"><dl><dt>why</dt><dd>Kat: &ldquo;gold should mean the current choice or highlight, everywhere&rdquo; (commit dbd3ee1). The grade does the same to every frame: a cool monochrome, with gold only where the source was warm <a class="src" href="https://github.com/kat-titter/vanitas-veritas/blob/ef37e310b2a772fa818df2aebc74b93ecdcce5ea/code/harmonize.py#L18-L29">harmonize.py:18&ndash;29</a>.</dd><dt>cost</dt><dd>Warm subjects drift: daisies still dream yellow (HANDOFF, open list). &ldquo;gold ball&rdquo; had to become a negative prompt <a class="src" href="https://github.com/kat-titter/vanitas-veritas/blob/ef37e310b2a772fa818df2aebc74b93ecdcce5ea/code/sink.py#L69-L74">sink.py:69&ndash;74</a>.</dd></dl></div></details>
+    <details id="c-gold"><summary><i>10</i><span>Where does colour go?</span><span><mark>gold alone, for what is chosen</mark></span><span class="over">full colour; none</span><span class="m"></span><span class="m"></span><span class="m p"><b>serves: taste stays hers</b></span><span class="m"></span></summary>
+      <div class="in"><dl><dt>why</dt><dd>Kat: &ldquo;gold should mean the current choice or highlight, everywhere&rdquo; (commit dbd3ee1). The grade does the same to every frame: a cool monochrome, with gold only where the source was warm <a class="src" href="https://github.com/kat-titter/vanitas-veritas/blob/ef37e310b2a772fa818df2aebc74b93ecdcce5ea/code/harmonize.py#L18-L29">harmonize.py:18&ndash;29</a>.</dd><dt>cost</dt><dd>Warm subjects drift: daisies still dream yellow (the project&rsquo;s own to-do list, unpublished). &ldquo;gold ball&rdquo; had to become a negative prompt <a class="src" href="https://github.com/kat-titter/vanitas-veritas/blob/ef37e310b2a772fa818df2aebc74b93ecdcce5ea/code/sink.py#L69-L74">sink.py:69&ndash;74</a>.</dd><dt>hue</dt><dd>Not quite gold: halfway between gold and Claude&rsquo;s orange, so what the figure brings up reads as treasure or as vomit<sup class="ref"><a href="#r1">1</a></sup>. This paper&rsquo;s gold sits on the midpoint. The rendered loop has one gold tone <a class="src" href="https://github.com/kat-titter/vanitas-veritas/blob/ef37e310b2a772fa818df2aebc74b93ecdcce5ea/code/loop_render.py#L33">loop_render.py:33</a>; its shadows lean orange and its lights lean gold. Every gold pixel is also light from a screen: electricity a GPU burned to dream it. <span class="note">The aim is Kat&rsquo;s, from 23 November, not in a commit; the hues are measured.</span></dd></dl>
+      <figure class="hue">
+        <svg viewBox="0 0 360 158" role="img" aria-label="The rendered loop's coloured pixels by hue, from 52 to 96 degrees, brown where dark and pale gold where light, between Claude's orange at 39 degrees and CSS gold at 95; this paper's gold sits at 67.">
+          <text x="20" y="12">the loop&rsquo;s coloured pixels, by hue</text>
+          <path d="M81 100V98.8q0 -1.2 1.2 -1.2h15.6q1.2 0 1.2 1.2V100Z" fill="#763F1D"><title>48 to 52&deg;: 1,094 pixels</title></path>
+          <path d="M101 100V83.2q0 -3 3 -3h12q3 0 3 3V100Z" fill="#7F481E"><title>52 to 56&deg;: 9,071 pixels</title></path>
+          <path d="M121 100V35.7q0 -3 3 -3h12q3 0 3 3V100Z" fill="#955720"><title>56 to 60&deg;: 30,848 pixels</title></path>
+          <path d="M141 100V27q0 -3 3 -3h12q3 0 3 3V100Z" fill="#AF6B24"><title>60 to 64&deg;: 34,855 pixels</title></path>
+          <path d="M161 100V33.6q0 -3 3 -3h12q3 0 3 3V100Z" fill="#C67F28"><title>64 to 68&deg;: 31,808 pixels</title></path>
+          <path d="M181 100V36.5q0 -3 3 -3h12q3 0 3 3V100Z" fill="#D7912D"><title>68 to 72&deg;: 30,506 pixels</title></path>
+          <path d="M201 100V37.4q0 -3 3 -3h12q3 0 3 3V100Z" fill="#E39F31"><title>72 to 76&deg;: 30,078 pixels</title></path>
+          <path d="M221 100V39q0 -3 3 -3h12q3 0 3 3V100Z" fill="#EBAD36"><title>76 to 80&deg;: 29,361 pixels</title></path>
+          <path d="M241 100V44.9q0 -3 3 -3h12q3 0 3 3V100Z" fill="#F0BB4A"><title>80 to 84&deg;: 26,656 pixels</title></path>
+          <path d="M261 100V52.1q0 -3 3 -3h12q3 0 3 3V100Z" fill="#F2C562"><title>84 to 88&deg;: 23,361 pixels</title></path>
+          <path d="M281 100V66.4q0 -3 3 -3h12q3 0 3 3V100Z" fill="#F3CD66"><title>88 to 92&deg;: 16,763 pixels</title></path>
+          <path d="M301 100V91.4q0 -3 3 -3h12q3 0 3 3V100Z" fill="#F2D371"><title>92 to 96&deg;: 5,316 pixels</title></path>
+          <line class="axl" x1="20" y1="100" x2="340" y2="100"/>
+          <g class="tk"><line x1="34" x2="34" y1="100" y2="106"/><line x1="174.5" x2="174.5" y1="100" y2="106"/><line x1="316.5" x2="316.5" y1="100" y2="106"/></g>
+          <rect x="23" y="108" width="22" height="12" rx="3" fill="#D97757"/><rect x="163.5" y="108" width="22" height="12" rx="3" fill="#E2A461"/><rect x="305.5" y="108" width="22" height="12" rx="3" fill="#FFD700"/>
+          <text x="23" y="138">Claude&rsquo;s orange</text><text x="174.5" y="138" text-anchor="middle">this paper</text><text x="327.5" y="138" text-anchor="end">CSS gold</text>
+          <g class="tk"><text x="23" y="154">#D97757 39&deg;</text><text x="174.5" y="154" text-anchor="middle">#E2A461 67&deg;</text><text x="327.5" y="154" text-anchor="end">#FFD700 95&deg;</text></g>
+        </svg>
+        <figcaption>Hue on the OKLCH wheel, in degrees. Bars: every pixel with colour (chroma above 0.06) in 48 frames of the rendered loop, 7% of all, each bar painted its pixels&rsquo; typical colour. Orange from Anthropic&rsquo;s stylesheet<sup class="ref"><a href="#r34">34</a></sup>, gold from CSS<sup class="ref"><a href="#r35">35</a></sup>.</figcaption>
+      </figure></div></details>
 
-    <details id="c-steel"><summary><i>11</i><span>What is the sink made of?</span><span><mark>stainless steel</mark></span><span class="over">the basalt basin of early October</span><span class="m q" data-c="reason not recorded"></span><span class="m" data-c=""></span><span class="m" data-c=""></span><span class="m" data-c=""></span></summary>
+    <details id="c-steel"><summary><i>11</i><span>What is the sink made of?</span><span><mark>stainless steel</mark></span><span class="over">the basalt basin of early October</span><span class="m q"><b>reason not recorded</b></span><span class="m"></span><span class="m"></span><span class="m"></span></summary>
       <div class="in"><dl><dt>why</dt><dd>Not recorded. Stainless was the June design; a stone basin was proposed in between; on 26 October the stone page was archived and every doc returned to steel (commits 5954abc, 5afd7d1). <a href="#q-steel">Question 4</a>.</dd><dt>cost</dt><dd>Unknown until the reason is.</dd></dl></div></details>
   </div>
   <div class="key"><span><i class="m p"></i>serves the rule</span><span><i class="m n"></i>costs it</span><span><i class="m q"></i>reason not recorded</span></div>
 </section>
 
 <section id="core">
-  <h2><i>04</i>Underneath, one laptop dreams a frame every 2.5 s and every browser solves its own water</h2>
+  <h2><i>04</i>Underneath, one small computer dreams a frame every 2.5 s and every browser solves its own water</h2>
   <p class="sub">The steps in pictures are in <a href="https://kat-titter.github.io/vanitas-veritas/documents/Vanitas%20Veritas%20-%20Web.dc.html#basin">the doc, &ldquo;how the water is made&rdquo;</a>. Here: the budget, the reasons, and what the pictures leave out.</p>
 
   <div class="sub2" id="spring">
     <h3>A dream is three or four denoising steps from the last one, and the two minutes between dreams are mostly decodes</h3>
     <div class="fig2">
       <figure>
+        <!-- Figure 2 is drawn by rule, not by hand: y = 60 + 3.2 px per second. GPU lane, in the order of flow() in code/sink.py:
+             dream 4 s, waypoint 4 s, 12 decodes 21 s (1.75 s each), waypoint, 12 decodes, waypoint, 12 decodes, 12 decodes = 100 s, then 20 s waiting.
+             Neural Engine and feed lanes: one row per frame, 48 rows 2.5 s apart; an upscale row is 0.76 s tall. To redraw, change those numbers. -->
         <svg viewBox="0 0 380 470" role="img" aria-label="Three lanes over 120 seconds: the GPU dreams, makes three waypoints and decodes 48 frames in about 100 seconds; the Neural Engine upscales each frame; the feed pours one frame every 2.5 seconds.">
 <text class="ax" transform="translate(13 252) rotate(-90)" text-anchor="middle">seconds into one dream</text>
 <line class="axl" x1="56" y1="60" x2="56" y2="444.0"/><g class="tk">
@@ -514,7 +551,7 @@
 <line class="bt" x1="270" x2="360" y1="444.0" y2="444.0"/>
 </svg>
         <div class="key"><span><i class="sw g"></i>a dream</span><span><i class="sw o"></i>a waypoint</span><span><i class="sw d"></i>12 decodes</span><span><i class="sw u"></i>an upscale</span><span><i class="sw t"></i>a pour</span></div>
-        <figcaption><b>Figure 2. One dream&rsquo;s two minutes, by processor.</b> Order from <code>flow()</code> <a class="src" href="https://github.com/kat-titter/vanitas-veritas/blob/ef37e310b2a772fa818df2aebc74b93ecdcce5ea/code/sink.py#L532-L575">sink.py:532&ndash;575</a>; lengths from the timings of 25 October 2026 on an Apple M5 with 16 GB (HANDOFF log): a dream and a waypoint about 4 s each, a decode 1.5 to 2 s, an upscale 0.76 s.</figcaption>
+        <figcaption><b>Figure 2. One dream&rsquo;s two minutes, by processor.</b> Order from <code>flow()</code> <a class="src" href="https://github.com/kat-titter/vanitas-veritas/blob/ef37e310b2a772fa818df2aebc74b93ecdcce5ea/code/sink.py#L532-L575">sink.py:532&ndash;575</a>; lengths from one timed run on 25 October 2026, on an Apple M5 with 16 GB: a dream and a waypoint about 4 s each, a decode 1.5 to 2 s, an upscale 0.76 s. That run&rsquo;s log is not published, so these four are the only numbers here a reader cannot open.</figcaption>
       </figure>
       <div>
         <table class="par">
@@ -528,8 +565,8 @@
             <tr><td>pace</td><td>one frame every 2.5 to 3.5 s, from a queue of 6</td><td><a class="src" href="https://github.com/kat-titter/vanitas-veritas/blob/ef37e310b2a772fa818df2aebc74b93ecdcce5ea/code/sink.py#L50">sink.py:50</a> <a class="src" href="https://github.com/kat-titter/vanitas-veritas/blob/ef37e310b2a772fa818df2aebc74b93ecdcce5ea/code/sink.py#L510">sink.py:510</a></td></tr>
           </tbody>
         </table>
-        <p>The GPU needs about 100 s for a dream&rsquo;s 48 frames. The pour takes 120 s, because the pace has a floor of 2.5 s. So the laptop waits about a sixth of the time: the slowness is chosen, not forced.</p>
-        <p class="note">One mismatch to settle: the doc says about 3 s a dream, the 25 October log about 4 s. Neither was re-timed for this paper.</p>
+        <p>The GPU needs about 100 s for a dream&rsquo;s 48 frames. The pour takes 120 s, because the pace has a floor of 2.5 s. So the computer waits about a sixth of the time: the slowness is chosen, not forced.</p>
+        <p class="note">One mismatch to settle: the doc says about 3 s a dream, the 25 October run about 4 s. Neither was re-timed for this paper.</p>
       </div>
     </div>
   </div>
@@ -650,7 +687,7 @@ content  { "p": [[u, v], &hellip;],   <i>up to 24 points</i>
         <li><b>Power draw is unmeasured,</b> so the sink&rsquo;s own water footprint is too.</li>
         <li><b>The spring has no lasting address.</b> <code>SPRING_HOME</code> is empty, so the public page is dry unless the spring runs through a tunnel <a class="src" href="https://github.com/kat-titter/vanitas-veritas/blob/ef37e310b2a772fa818df2aebc74b93ecdcce5ea/verse/sync.html#L50">sync.html:50</a>.</li>
         <li><b>Recovery from a power cut is designed</b> and untested on the real machine.</li>
-        <li><b>veritas is untested by touch</b> on a real phone (HANDOFF, open list).</li>
+        <li><b>veritas is untested by touch</b> on a real phone.</li>
         <li><b>The camera&rsquo;s sign, light and assessment</b> are drafts.</li>
       </ul>
     </div>
@@ -721,12 +758,12 @@ content  { "p": [[u, v], &hellip;],   <i>up to 24 points</i>
       <tbody>
       <tr><td>footprint</td><td data-l="veritas">any screen; on a wall, 2 to 4 m wide</td><td data-l="vanitas">freestanding, no wall; about 30 &times; 25 in</td></tr>
       <tr><td>power</td><td data-l="veritas">one outlet, if shown in a room</td><td data-l="vanitas">one outlet</td></tr>
-      <tr><td>hardware</td><td data-l="veritas">a browser with WebGL2</td><td data-l="vanitas">a 27 in screen under a tray of water in the bowl, a 5 V pump, an old MacBook Pro under it, a small wide-angle camera</td></tr>
-      <tr><td>the spring</td><td data-l="veritas">its address: for now Kat&rsquo;s Mac, through a tunnel</td><td data-l="vanitas">the MacBook Pro under the bowl</td></tr>
+      <tr><td>hardware</td><td data-l="veritas">a browser with WebGL2</td><td data-l="vanitas">a 27 in screen under a tray of water in the bowl, a 5 V pump, a Mac mini under it (where a venue cannot host a Mac, an iPad stands in: it shows veritas pouring stored dreams, with no live dreaming; a handle that pauses that pour is still to be built), a small wide-angle camera</td></tr>
+      <tr><td>the spring</td><td data-l="veritas">its address: for now Kat&rsquo;s Mac, through a tunnel</td><td data-l="vanitas">the Mac mini under the bowl</td></tr>
       <tr><td>network</td><td data-l="veritas">the spring&rsquo;s address, and public Nostr relays for the shared hands; without it, the water stops</td><td data-l="vanitas">the same, for the shared hands</td></tr>
-      <tr><td>setup</td><td data-l="veritas">none</td><td data-l="vanitas">three commands on the MacBook Pro, then an afternoon to fit the sink</td></tr>
+      <tr><td>setup</td><td data-l="veritas">none</td><td data-l="vanitas">three commands on the Mac mini, then about a day on site to fit the sink</td></tr>
       <tr><td>staff</td><td data-l="veritas">none</td><td data-l="vanitas">none, by design: it starts itself and recovers from a power cut (to be tested on the first build)</td></tr>
-      <tr><td>safety</td><td data-l="veritas">no water</td><td data-l="vanitas">about 5 L of water in a sealed tray above the screen; a 5 V pump; a GFCI power strip; the faucet handle presses two switches beneath it</td></tr>
+      <tr><td>safety</td><td data-l="veritas">no water</td><td data-l="vanitas">6.2 L of water, 20 mm deep, in a sealed tray above the screen; a 5 V pump; a GFCI power strip; the faucet handle presses two switches beneath it</td></tr>
       <tr><td>access</td><td data-l="veritas">touch, a pointer, or the space bar for the plug</td><td data-l="vanitas">a hand in the water, or a finger on a phone from the QR code; the faucet handle needs one hand, or a forearm</td></tr>
       <tr><td>data</td><td data-l="veritas">keeps nothing</td><td data-l="vanitas">the same, and a frame of a face every 2 s while someone stands at the sink, never written down; a sign at eye level says so first</td></tr>
       </tbody>
@@ -771,6 +808,8 @@ content  { "p": [[u, v], &hellip;],   <i>up to 24 points</i>
   <li id="r31">Viola, P., &amp; Jones, M. (2001). Rapid object detection using a boosted cascade of simple features. <i>CVPR 2001</i>, 1, I-511&ndash;I-518. <a href="https://doi.org/10.1109/CVPR.2001.990517">doi:10.1109/CVPR.2001.990517</a>.</li>
   <li id="r32">Ye, H., Zhang, J., Liu, S., Han, X., &amp; Yang, W. (2023). IP-Adapter: Text compatible image prompt adapter for text-to-image diffusion models. <a href="https://arxiv.org/abs/2308.06721">arXiv:2308.06721</a>.</li>
   <li id="r33">Titterton, K. (2026). vanitas-veritas, source repository. <a href="https://github.com/kat-titter/vanitas-veritas">github.com/kat-titter/vanitas-veritas</a>.</li>
+  <li id="r34">Anthropic. (n.d.). Site stylesheet: <code>--color-clay-primary: #d97757</code>; the same orange fills the Claude mark on claude.com. <a href="https://www.anthropic.com/">anthropic.com</a>. Read 7 December 2026.</li>
+  <li id="r35">W3C. (n.d.). <i>CSS Color Module Level 4</i>, named colour <code>gold</code>: #ffd700. <a href="https://www.w3.org/TR/css-color-4/">w3.org/TR/css-color-4</a>. Read 7 December 2026.</li>
 </ol>
 </section>
 
