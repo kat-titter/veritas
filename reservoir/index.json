@@ -72,6 +72,21 @@
    "f07.jpg",
    "f08.jpg",
    "f09.jpg"
+  ],
+  [
+   "s006.jpg",
+   "s006.jpg",
+   "s006.jpg"
+  ],
+  [
+   "s246.jpg",
+   "s246.jpg",
+   "s246.jpg"
+  ],
+  [
+   "s294.jpg",
+   "s294.jpg",
+   "s294.jpg"
   ]
  ],
  "made": "2026-11-17",
@@ -81,5 +96,6 @@
   "vanitas [skull, a wilting tulip, a face in profile], holding still in cold light ~ [peony, a broken string of pearls, soap bubble], about to burst at first light"
  ],
  "frames_without_a_logged_prompt": 28,
- "note": "no frame was dreamed with a face at the sink"
+ "note": "no frame was dreamed with a face at the sink",
+ "stills": "runs s006, s246, s294: the three pictures behind the stills submitted to Currents (Dec 2026), each held for three pours"
 }
