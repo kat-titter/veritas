@@ -1,5 +1,5 @@
 {
- "every": 5,
+ "every": 3.0,
  "runs": [
   [
    "a00.jpg",
@@ -11,7 +11,13 @@
    "a06.jpg",
    "a07.jpg",
    "a08.jpg",
-   "a09.jpg"
+   "a09.jpg",
+   "a10.jpg",
+   "a11.jpg",
+   "a12.jpg",
+   "a13.jpg",
+   "a14.jpg",
+   "a15.jpg"
   ],
   [
    "b00.jpg",
@@ -23,7 +29,13 @@
    "b06.jpg",
    "b07.jpg",
    "b08.jpg",
-   "b09.jpg"
+   "b09.jpg",
+   "b10.jpg",
+   "b11.jpg",
+   "b12.jpg",
+   "b13.jpg",
+   "b14.jpg",
+   "b15.jpg"
   ],
   [
    "c00.jpg",
@@ -35,7 +47,13 @@
    "c06.jpg",
    "c07.jpg",
    "c08.jpg",
-   "c09.jpg"
+   "c09.jpg",
+   "c10.jpg",
+   "c11.jpg",
+   "c12.jpg",
+   "c13.jpg",
+   "c14.jpg",
+   "c15.jpg"
   ],
   [
    "d00.jpg",
@@ -47,7 +65,13 @@
    "d06.jpg",
    "d07.jpg",
    "d08.jpg",
-   "d09.jpg"
+   "d09.jpg",
+   "d10.jpg",
+   "d11.jpg",
+   "d12.jpg",
+   "d13.jpg",
+   "d14.jpg",
+   "d15.jpg"
   ],
   [
    "e00.jpg",
@@ -59,7 +83,13 @@
    "e06.jpg",
    "e07.jpg",
    "e08.jpg",
-   "e09.jpg"
+   "e09.jpg",
+   "e10.jpg",
+   "e11.jpg",
+   "e12.jpg",
+   "e13.jpg",
+   "e14.jpg",
+   "e15.jpg"
   ],
   [
    "f00.jpg",
@@ -71,7 +101,13 @@
    "f06.jpg",
    "f07.jpg",
    "f08.jpg",
-   "f09.jpg"
+   "f09.jpg",
+   "f10.jpg",
+   "f11.jpg",
+   "f12.jpg",
+   "f13.jpg",
+   "f14.jpg",
+   "f15.jpg"
   ],
   [
    "s006.jpg",
@@ -89,13 +125,17 @@
    "s294.jpg"
   ]
  ],
- "made": "2026-11-17",
- "from": "frames 37368 to 37487 of one walk of the spring (code/sink.py), one in every 2",
+ "made": "2026-12-31",
+ "from": "6 walks of the spring (code/spring.py) banked from its feed on 2026-12-28: each run one whole walk, 16 frames, the last its dream; frames 278138 to 278153, 278378 to 278393, 276954 to 276969, 278490 to 278505, 277194 to 277209, 278314 to 278329",
  "prompts": [
-  "vanitas [skull, pearls, soap bubble], overflowing by a window ~ [flower in bloom, a bee, soap bubble], unravelling in the last light",
-  "vanitas [skull, a wilting tulip, a face in profile], holding still in cold light ~ [peony, a broken string of pearls, soap bubble], about to burst at first light"
+  "vanitas [skull, an oyster shell, flower in bloom], holding still in moonlight ~ [soap bubble, a glass marble, skull], blooming in lamplight",
+  "vanitas [flower, a feather, skull], under water lit from below ~ [daisy, a cracked mirror, skull], reflected in glass in silver light",
+  "vanitas [a dragonfly, soap bubble, flower in bloom], pooling in a single shaft of light ~ [a pocket watch, a face in profile, skull], under water through frosted glass",
+  "vanitas [soap bubble, a sparrow, flower in bloom], surfacing in a long shadow ~ [a face in profile, falling petals, skull], turning to glass in a mirror",
+  "vanitas [soap bubble, a bee, flower], weightless in a long shadow ~ [soap bubble, pearls, skull], frozen mid-air in a mirror",
+  "vanitas [soap bubble, a face in profile, flower in bloom], unravelling by a window ~ [a face, eyes closed, a burnt match, skull], holding still in the last light"
  ],
- "frames_without_a_logged_prompt": 28,
+ "frames_without_a_logged_prompt": 0,
  "note": "no frame was dreamed with a face at the sink",
  "stills": "runs s006, s246, s294: the three pictures behind the stills submitted to Currents (Dec 2026), each held for three pours"
 }
